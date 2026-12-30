@@ -215,7 +215,7 @@ class FirecrawlProcessor:
         chunk_index = 0
 
         while start < len(content):
-            end = start + chunk_size
+            end = min(start + chunk_size, len(content))
 
             # Try to break at sentence boundary
             if end < len(content):
@@ -242,10 +242,13 @@ class FirecrawlProcessor:
                 )
                 chunk_index += 1
 
+            # The last chunk already reaches the end of the content; stepping back
+            # by the overlap would emit a trailing chunk that only repeats its tail.
+            if end >= len(content):
+                break
+
             # Move start position with overlap
             start = end - chunk_overlap
-            if start >= len(content):
-                break
 
         # Update total chunks count
         for chunk in chunks:
