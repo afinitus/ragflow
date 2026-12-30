@@ -5,8 +5,7 @@ Example usage of the Firecrawl integration with RAGFlow.
 import asyncio
 import logging
 
-from .ragflow_integration import RAGFlowFirecrawlIntegration, create_firecrawl_integration
-from .firecrawl_config import FirecrawlConfig
+from ragflow_integration import create_firecrawl_integration
 
 
 async def example_single_url_scraping():
@@ -154,8 +153,8 @@ async def example_error_handling():
     """Example of error handling."""
     print("=== Error Handling Example ===")
 
-    # Configuration with invalid API key
-    config = {"api_key": "invalid-key", "api_url": "https://api.firecrawl.dev", "max_retries": 3, "timeout": 30, "rate_limit_delay": 1.0}
+    # Configuration with an API key that is well-formed but not valid
+    config = {"api_key": "fc-invalid-key", "api_url": "https://api.firecrawl.dev", "max_retries": 3, "timeout": 30, "rate_limit_delay": 1.0}
 
     # Create integration
     integration = create_firecrawl_integration(config)
@@ -193,9 +192,13 @@ async def example_configuration_validation():
         },
     ]
 
+    # FirecrawlConfig rejects invalid values on construction, so build the
+    # integration from the valid configuration and use it to check the others.
+    validator = create_firecrawl_integration(test_configs[0])
+
     for i, config in enumerate(test_configs):
         print(f"Test configuration {i + 1}:")
-        errors = RAGFlowFirecrawlIntegration(FirecrawlConfig.from_dict(config)).validate_config(config)
+        errors = validator.validate_config(config)
 
         if errors:
             print("  Errors found:")
