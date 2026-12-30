@@ -123,7 +123,10 @@ def test_connection(config: Dict[str, Any]) -> Dict[str, Any]:
     """Test connection to Firecrawl API."""
     try:
         integration = create_firecrawl_integration(config)
-        return integration.test_connection()
+        # integration.test_connection() is a coroutine function; run it to completion
+        import asyncio
+
+        return asyncio.run(integration.test_connection())
     except Exception as e:
         return {"success": False, "error": str(e), "message": "Connection test failed"}
 
