@@ -2682,7 +2682,7 @@ RAGFlow.search_message(
     user_id: str=None,
     similarity_threshold: float=0.2,
     keywords_similarity_weight: float=0.7,
-    top_n: int=10
+    top_n: int=20
 ) -> list[dict]
 ```
 
@@ -2724,7 +2724,7 @@ Controls the influence of keyword matching versus semantic (embedding-based) mat
 
 ##### top_n: `int`, *Optional*
 
-The maximum number of most relevant messages to return. This limits the result set size for efficiency. Defaults to `10`.
+The maximum number of most relevant messages to return. This limits the result set size for efficiency. Defaults to `20`.
 
 #### Returns
 
